@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Assistant", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Map default theme colors to our Ocean Deep palette! */
+  --color-slate-950: #081324;
+  --color-slate-900: #101D3A;
+  --color-slate-800: rgba(255, 255, 255, 0.08); /* border */
+  --color-slate-700: #142544; /* cards background */
+
+  --color-zinc-950: #081324;
+  --color-zinc-900: #101D3A;
+  --color-zinc-800: rgba(255, 255, 255, 0.08);
+  --color-zinc-700: #142544;
+
+  --color-gray-950: #081324;
+  --color-gray-900: #101D3A;
+  --color-gray-800: rgba(255, 255, 255, 0.08);
+  --color-gray-700: #142544;
+
+  --color-sky-500: #0EA5E9;
+  --color-sky-400: #38BDF8;
+  --color-sky-600: #0284C7;
+
+  --color-blue-500: #0EA5E9;
+  --color-blue-600: #0284C7;
+
+  --color-emerald-500: #10B981;
+  --color-amber-500: #F59E0B;
+  --color-red-500: #F43F5E;
+}
+
+/* Global resets & custom overrides for Ocean Deep palette */
+html, body, #root {
+  background-color: #081324 !important;
+  color: #FFFFFF !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Scrollbars styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #081324;
+}
+::-webkit-scrollbar-thumb {
+  background: #142544;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0EA5E9;
+}
+
+/* Universal Inputs & Textareas Override */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  background-color: #101D3A !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  font-size: 0.875rem !important; /* text-sm */
+  transition: all 0.25s ease-in-out !important;
+}
+
+/* Standard inputs get h-[56px] (except textareas which grow naturally) */
+input[type="text"]:not(.raw-textarea),
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+select {
+  height: 56px !important;
+}
+
+/* Input Focus Ring */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: #0EA5E9 !important;
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15) !important;
+}
+
+/* Placeholder color */
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+
+/* Primary buttons gradient, sizing, and glow */
+button[type="submit"],
+.btn-primary,
+button.bg-sky-500,
+button.bg-gradient-to-r {
+  background: linear-gradient(90deg, #0EA5E9 0%, #2563EB 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.35) !important;
+  font-weight: 700 !important;
+  border: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease !important;
+}
+
+/* Hover effect for buttons */
+button:hover,
+button[type="submit"]:hover {
+  transform: scale(1.03) !important;
+}
+
+/* Active effect for buttons */
+button:active,
+button[type="submit"]:active {
+  transform: scale(0.98) !important;
+}
+
+/* Card layout overrides for ultimate elegance and responsiveness */
+.glass,
+.bg-slate-900,
+.bg-[#0a0f1d],
+.bg-[#0c1221],
+.bg-[#0f172a] {
+  background-color: #142544 !important;
+  background: #142544 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+/* Hover for cards: translateY(-3px) only */
+.glass:hover,
+.bg-slate-900:hover,
+.bg-[#0a0f1d]:hover,
+.bg-[#0c1221]:hover,
+.bg-[#0f172a]:hover {
+  transform: translateY(-3px) !important;
+}
+
+/* Link customization */
+a {
+  color: #38BDF8;
+}
+a:hover {
+  color: #0EA5E9;
+}
+
+/* Success, warning, error text classes */
+.text-emerald-400, .text-green-400, .text-emerald-500, .text-green-500 {
+  color: #10B981 !important;
+}
+.text-amber-400, .text-yellow-400, .text-amber-500, .text-yellow-500 {
+  color: #F59E0B !important;
+}
+.text-red-400, .text-rose-400, .text-red-500, .text-rose-500 {
+  color: #F43F5E !important;
+}
+
+/* Success, warning, error background borders */
+.bg-emerald-500\/10, .bg-green-500\/10 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+.bg-amber-500\/10, .bg-yellow-500\/10 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+.bg-red-500\/10, .bg-rose-500\/10 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+/* =========================================================
+   Accessibility & SI 5568 / WCAG 2.1 AA Compliance Rules
+   ========================================================= */
+
+/* Skip to main content link (visible on keyboard Tab focus) */
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  right: 16px;
+  z-index: 99999;
+  background: #0EA5E9;
+  color: #020813 !important;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  transition: top 0.15s ease;
+  text-decoration: none;
+}
+.skip-to-content:focus {
+  top: 16px;
+  outline: 3px solid #FACC15 !important;
+  outline-offset: 2px !important;
+}
+
+/* Always provide visible keyboard focus indicators */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="switch"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2.5px solid #38BDF8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Enhanced keyboard focus mode from accessibility menu */
+html.a11y-strong-focus *:focus,
+html.a11y-strong-focus *:focus-visible {
+  outline: 3.5px solid #FACC15 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.35) !important;
+}
+
+/* Monochrome / Grayscale mode */
+html.a11y-grayscale {
+  filter: grayscale(100%) !important;
+}
+
+/* High contrast dark mode */
+html.a11y-high-contrast,
+html.a11y-high-contrast body,
+html.a11y-high-contrast #root {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.a11y-high-contrast .glass,
+html.a11y-high-contrast .bg-slate-900,
+html.a11y-high-contrast .bg-slate-950,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer {
+  background: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+}
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  border-color: #FACC15 !important;
+}
+
+/* Light / Inverted readable display mode */
+html.a11y-light-mode {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+html.a11y-light-mode img,
+html.a11y-light-mode video,
+html.a11y-light-mode svg {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Highlight links & interactive buttons */
+html.a11y-highlight-links a,
+html.a11y-highlight-links button {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  outline: 2px solid #FACC15 !important;
+  outline-offset: 2px !important;
+}
+
+/* Readable font & expanded letter/line spacing */
+html.a11y-readable-font,
+html.a11y-readable-font body,
+html.a11y-readable-font * {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  letter-spacing: 0.025em !important;
+  word-spacing: 0.06em !important;
+  line-height: 1.65 !important;
+}
+
+/* Stop all animations & motion (user toggle OR OS reduced motion) */
+html.a11y-stop-animations *,
+html.a11y-stop-animations *::before,
+html.a11y-stop-animations *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.sendnow-marquee-track),
+  *:not(.sendnow-marquee-track)::before,
+  *:not(.sendnow-marquee-track)::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hardware-accelerated seamless marquee ticker (runs smoothly on mobile & installed PWA) */
+@keyframes sendnow-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sendnow-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: sendnow-marquee-scroll 26s linear infinite;
+}
+
+html.a11y-stop-animations .sendnow-marquee-track {
+  animation: none !important;
+  transform: translate3d(0, 0, 0) !important;
+}

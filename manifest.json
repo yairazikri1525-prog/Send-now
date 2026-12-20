@@ -1,0 +1,17 @@
+{
+  "short_name": "Send now",
+  "name": "Send now - דיוור סמס פשוט וחכם",
+  "icons": [
+    {
+      "src": "/send-now-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#020813",
+  "theme_color": "#020813",
+  "display": "standalone",
+  "orientation": "portrait"
+}

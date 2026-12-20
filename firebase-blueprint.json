@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile containing identity metadata, server-managed credits, and role configuration",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Unique email address identifying the user"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the user"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Internal customer code (SN-XXXXXX)"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Server-assigned role metadata (authorization uses Firebase Auth custom claim admin: true)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "blocked", "archived"],
+          "description": "Approval status of the user (server/admin managed)"
+        },
+        "balance": {
+          "type": "number",
+          "description": "SMS credits balance of the user (server/admin managed)"
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Business display name (admin managed, display only)"
+        },
+        "businessPhone": {
+          "type": "string",
+          "description": "Business contact phone"
+        },
+        "approvedSenderId": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Pulseem-compliant SMS Sender ID assigned exclusively by admin"
+        },
+        "senderApprovalStatus": {
+          "type": "string",
+          "enum": ["none", "pending_pulseem", "approved"],
+          "description": "Pulseem Sender ID approval workflow state (admin managed)"
+        },
+        "smsSendingEnabled": {
+          "type": "boolean",
+          "description": "Explicit admin-granted SMS sending permission (separate from sender approval)"
+        },
+        "senderApprovalUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of last sender approval status change"
+        },
+        "online": {
+          "type": "boolean",
+          "description": "Live presence state"
+        },
+        "termsAccepted": {
+          "type": "boolean",
+          "description": "Whether user accepted Terms of Service"
+        },
+        "termsAcceptedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp when Terms were accepted"
+        },
+        "requiresPasswordReset": {
+          "type": "boolean",
+          "description": "Flag forcing legacy migrated users to set a strong Firebase Auth password"
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last authenticated activity"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the profile was last updated"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the profile was created"
+        }
+      },
+      "required": ["email", "name"]
+    },
+    "admin_log": {
+      "title": "Admin Log",
+      "description": "Server-recorded audit log of actions taken by admin users",
+      "type": "object",
+      "properties": {
+        "adminUid": {
+          "type": "string",
+          "description": "The UID of the administrator who performed the action"
+        },
+        "targetUid": {
+          "type": "string",
+          "description": "The UID of the user affected by the action"
+        },
+        "action": {
+          "type": "string",
+          "description": "The action performed (e.g. status_change, balance_change)"
+        },
+        "details": {
+          "type": "string",
+          "description": "Details about the action"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the action"
+        }
+      },
+      "required": ["adminUid", "targetUid", "action", "timestamp", "details"]
+    },
+    "payment_event": {
+      "title": "Payment Event",
+      "description": "Server-only idempotency record for verified billing webhook transactions",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string", "description": "Unique gateway transaction ID" },
+        "uid": { "type": "string", "description": "Credited user UID" },
+        "packageId": { "type": "string", "description": "Purchased package identifier" },
+        "smsCount": { "type": "number", "description": "SMS credits granted" },
+        "amount": { "type": "number", "description": "Paid amount in ILS" },
+        "processedAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of webhook processing" }
+      },
+      "required": ["transactionId", "uid", "packageId", "smsCount", "amount", "processedAt"]
+    },
+    "sms_history": {
+      "title": "SMS Campaign History",
+      "description": "Server-managed SMS dispatch campaign record with idempotency, provider status, delivery metrics, and credit accounting",
+      "type": "object",
+      "properties": {
+        "sendId": { "type": "string", "description": "Unique idempotency and Pulseem sendId identifier" },
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "userEmail": { "type": "string", "description": "Owner email" },
+        "senderId": { "type": "string", "description": "Exact Pulseem-approved sender ID used for dispatch" },
+        "pulseemFromNumber": { "type": "string", "description": "Exact smsSendData.fromNumber transmitted to Pulseem" },
+        "messagePreview": { "type": "string", "description": "Truncated message preview" },
+        "recipientsCount": { "type": "number", "description": "Number of validated deduplicated recipients" },
+        "partsPerSms": { "type": "number", "description": "SMS billing parts per recipient" },
+        "creditsDeducted": { "type": "number", "description": "Credits reserved/deducted server-side" },
+        "creditsRefunded": { "type": "number", "description": "Credits refunded upon definite provider rejection" },
+        "refunded": { "type": "boolean", "description": "Idempotency flag preventing duplicate refunds" },
+        "status": {
+          "type": "string",
+          "enum": ["processing", "accepted_by_provider", "delivered", "partially_delivered", "pending_verification", "failed"],
+          "description": "Authoritative campaign status"
+        },
+        "provider": { "type": "string", "description": "SMS gateway provider name (pulseem)" },
+        "providerState": { "type": "string", "description": "Detailed provider dispatch state" },
+        "providerStatus": { "type": "string", "description": "Sanitized provider status string" },
+        "needsVerification": { "type": "boolean", "description": "Whether campaign experienced timeout and requires GetSMSReport check" },
+        "errorMessage": { "type": "string", "description": "User-safe Hebrew error message if any" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ISO creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ISO last update timestamp" }
+      },
+      "required": ["sendId", "uid", "senderId", "recipientsCount", "creditsDeducted", "refunded", "status", "provider", "createdAt", "updatedAt"]
+    },
+    "system_setting": {
+      "title": "System Gateway Setting",
+      "description": "Admin-managed SMS provider and gateway configuration synchronized across the admin portal",
+      "type": "object",
+      "properties": {
+        "activeProvider": { "type": "string", "description": "Active SMS provider identifier (e.g. pulseem)" },
+        "smsRateAgorot": { "type": "number", "description": "Base SMS rate in agorot" },
+        "maintenanceMode": { "type": "boolean", "description": "Whether client portal maintenance mode is active" },
+        "defaultSenderId": { "type": "string", "description": "Approved Pulseem default sender ID or verified phone", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of last settings update" },
+        "updatedBy": { "type": "string", "description": "Email of administrator who saved the settings" }
+      },
+      "required": ["activeProvider", "smsRateAgorot", "maintenanceMode", "updatedAt"]
+    },
+    "public_status": {
+      "title": "Public Maintenance Status",
+      "description": "Public read-only maintenance flag enforced across the client application without exposing sensitive gateway settings",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean", "description": "Whether client access is temporarily suspended for maintenance" },
+        "defaultSenderId": { "type": "string", "description": "Active approved default sender label for SMS dispatch", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of last maintenance toggle" }
+      },
+      "required": ["maintenanceMode", "updatedAt"]
+    },
+    "unsubscribed_number": {
+      "title": "Unsubscribed Number",
+      "description": "Server-managed SMS opt-out list synchronized with Pulseem ClientStatusApi",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "description": "Normalized 05XXXXXXXX phone number" },
+        "intlPhone": { "type": "string", "description": "International 9725XXXXXXXX phone number" },
+        "source": { "type": "string", "description": "Unsubscribe origin" },
+        "unsubscribedAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of opt-out" }
+      },
+      "required": ["phone", "unsubscribedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "Secure collection storing user profile data indexed strictly by Firebase Auth UID"
+    },
+    "admin_logs/{logId}": {
+      "schema": "admin_log",
+      "description": "Immutable admin-only audit log records"
+    },
+    "payment_events/{eventId}": {
+      "schema": "payment_event",
+      "description": "Server-only billing webhook idempotency records"
+    },
+    "sms_history/{campaignId}": {
+      "schema": "sms_history",
+      "description": "Server-managed SMS campaign history and delivery report records (owner read-only, admin read-all)"
+    },
+    "system_settings/public_status": {
+      "schema": "public_status",
+      "description": "Public non-sensitive maintenance mode status document readable by all clients, writable only by admin"
+    },
+    "system_settings/{settingId}": {
+      "schema": "system_setting",
+      "description": "Admin-only SMS gateway and provider configuration records"
+    },
+    "unsubscribed_numbers/{phone}": {
+      "schema": "unsubscribed_number",
+      "description": "Server-only opt-out phone registry blocked from future SMS dispatches"
+    }
+  }
+}

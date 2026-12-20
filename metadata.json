@@ -1,0 +1,6 @@
+{
+  "name": "Send now",
+  "description": "פלטפורמה מהירה למשלוח הודעות SMS בכמויות גדולות",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

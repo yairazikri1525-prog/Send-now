@@ -1,0 +1,241 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'yairazikri1525@gmail.com'
+        && (request.auth.token.email_verified == true || request.auth.token.admin == true);
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasNoPasswordFields(data) {
+      return !data.keys().hasAny(['password', 'passwordHash']);
+    }
+
+    function hasNoPrivilegedFields(data) {
+      return !data.keys().hasAny([
+        'role',
+        'balance',
+        'smsBalance',
+        'status',
+        'isBlocked',
+        'totalSentSms',
+        'totalRevenue',
+        'invoices',
+        'shippingProvider',
+        'plan',
+        'customerId',
+        'crmNotes',
+        'activities',
+        'businessName',
+        'approvedSenderId',
+        'senderApprovalStatus',
+        'smsSendingEnabled',
+        'senderApprovalUpdatedAt',
+        'password',
+        'passwordHash'
+      ]);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidUserTypes(data) {
+      return (!('email' in data) || isValidString(data.email, 3, 120))
+        && (!('name' in data) || isValidString(data.name, 1, 100))
+        && (!('customerId' in data) || isValidString(data.customerId, 0, 32))
+        && (!('businessName' in data) || isValidString(data.businessName, 0, 120))
+        && (!('businessPhone' in data) || isValidString(data.businessPhone, 0, 30))
+        && (!('approvedSenderId' in data) || (
+          isValidString(data.approvedSenderId, 0, 20)
+          && (data.approvedSenderId == '' || data.approvedSenderId.matches('^(05[0-9]{8}|9725[0-9]{8}|0[234789][0-9]{7,8}|[A-Za-z0-9]{2,11})$'))
+        ))
+        && (!('senderApprovalStatus' in data) || data.senderApprovalStatus in ['none', 'pending_pulseem', 'approved'])
+        && (!('smsSendingEnabled' in data) || data.smsSendingEnabled is bool)
+        && (!('senderApprovalUpdatedAt' in data) || isValidString(data.senderApprovalUpdatedAt, 0, 64))
+        && (!('senderApprovalStatus' in data) || data.senderApprovalStatus != 'approved' || ('approvedSenderId' in data && data.approvedSenderId is string && data.approvedSenderId.size() >= 2))
+        && (!('smsSendingEnabled' in data) || data.smsSendingEnabled == false || ('senderApprovalStatus' in data && data.senderApprovalStatus == 'approved' && 'approvedSenderId' in data && data.approvedSenderId is string && data.approvedSenderId.size() >= 2))
+        && (!('shippingProvider' in data) || isValidString(data.shippingProvider, 0, 120))
+        && (!('plan' in data) || isValidString(data.plan, 0, 120))
+        && (!('online' in data) || data.online is bool)
+        && (!('termsAccepted' in data) || data.termsAccepted is bool)
+        && (!('requiresPasswordReset' in data) || data.requiresPasswordReset is bool)
+        && (!('termsAcceptedAt' in data) || isValidString(data.termsAcceptedAt, 0, 64))
+        && (!('lastActiveAt' in data) || isValidString(data.lastActiveAt, 0, 64))
+        && (!('createdAt' in data) || isValidString(data.createdAt, 0, 64))
+        && (!('updatedAt' in data) || isValidString(data.updatedAt, 0, 64))
+        && (!('lastMessageText' in data) || isValidString(data.lastMessageText, 0, 2000))
+        && (!('lastMessageTime' in data) || isValidString(data.lastMessageTime, 0, 64))
+        && (!('role' in data) || data.role in ['user', 'admin'])
+        && (!('status' in data) || data.status in ['pending', 'approved', 'blocked', 'archived'])
+        && (!('balance' in data) || (data.balance is number && data.balance >= 0 && data.balance <= 100000000))
+        && (!('smsBalance' in data) || (data.smsBalance is number && data.smsBalance >= 0 && data.smsBalance <= 100000000))
+        && (!('totalSentSms' in data) || (data.totalSentSms is number && data.totalSentSms >= 0))
+        && (!('isBlocked' in data) || data.isBlocked is bool)
+        && (!('totalRevenue' in data) || (data.totalRevenue is number && data.totalRevenue >= 0))
+        && (!('invoices' in data) || (data.invoices is list && data.invoices.size() <= 500))
+        && (!('crmNotes' in data) || (data.crmNotes is list && data.crmNotes.size() <= 200));
+    }
+
+    function isValidOwnerCreate() {
+      let data = request.resource.data;
+      return hasNoPrivilegedFields(data)
+        && hasNoPasswordFields(data)
+        && data.keys().hasAll(['email', 'name'])
+        && data.keys().hasOnly([
+          'email',
+          'name',
+          'businessPhone',
+          'online',
+          'termsAccepted',
+          'termsAcceptedAt',
+          'lastActiveAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidUserTypes(data)
+        && ('email' in request.auth.token)
+        && data.email.lower() == request.auth.token.email.lower();
+    }
+
+    function isValidOwnerUpdate() {
+      let data = request.resource.data;
+      let changed = data.diff(resource.data).affectedKeys();
+      return hasNoPasswordFields(data)
+        && !changed.hasAny([
+          'email',
+          'role',
+          'balance',
+          'smsBalance',
+          'totalSentSms',
+          'status',
+          'isBlocked',
+          'totalRevenue',
+          'invoices',
+          'shippingProvider',
+          'plan',
+          'customerId',
+          'createdAt',
+          'crmNotes',
+          'activities',
+          'businessName',
+          'approvedSenderId',
+          'senderApprovalStatus',
+          'smsSendingEnabled',
+          'senderApprovalUpdatedAt',
+          'password',
+          'passwordHash'
+        ])
+        && changed.hasOnly([
+          'name',
+          'businessPhone',
+          'online',
+          'lastActiveAt',
+          'updatedAt',
+          'termsAccepted',
+          'termsAcceptedAt',
+          'lastMessageText',
+          'lastMessageTime',
+          'requiresPasswordReset'
+        ])
+        && (!changed.hasAny(['termsAccepted']) || resource.data.get('termsAccepted', false) == false)
+        && (!changed.hasAny(['requiresPasswordReset']) || data.requiresPasswordReset == false)
+        && isValidUserTypes(data);
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll(['adminUid', 'targetUid', 'action', 'details', 'timestamp'])
+        && data.keys().hasOnly(['adminUid', 'targetUid', 'action', 'details', 'timestamp'])
+        && isValidString(data.adminUid, 1, 128)
+        && isValidString(data.targetUid, 1, 128)
+        && isValidString(data.action, 1, 64)
+        && isValidString(data.details, 1, 500)
+        && data.adminUid == request.auth.uid;
+    }
+
+    function isValidSystemSetting(data) {
+      return data.keys().hasAll(['activeProvider', 'smsRateAgorot', 'maintenanceMode', 'updatedAt'])
+        && data.keys().hasOnly(['activeProvider', 'smsRateAgorot', 'maintenanceMode', 'defaultSenderId', 'updatedAt', 'updatedBy'])
+        && isValidString(data.activeProvider, 1, 64)
+        && data.smsRateAgorot is number && data.smsRateAgorot >= 1 && data.smsRateAgorot <= 500
+        && data.maintenanceMode is bool
+        && (!('defaultSenderId' in data) || isValidString(data.defaultSenderId, 0, 20))
+        && isValidString(data.updatedAt, 1, 64)
+        && (!('updatedBy' in data) || isValidString(data.updatedBy, 0, 120));
+    }
+
+    function isValidPublicStatus(data) {
+      return data.keys().hasAll(['maintenanceMode', 'updatedAt'])
+        && data.keys().hasOnly(['maintenanceMode', 'defaultSenderId', 'updatedAt'])
+        && data.maintenanceMode is bool
+        && (!('defaultSenderId' in data) || isValidString(data.defaultSenderId, 0, 20))
+        && isValidString(data.updatedAt, 1, 64);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) && (
+        (isAdmin() && hasNoPasswordFields(request.resource.data) && isValidUserTypes(request.resource.data))
+        || (isOwner(userId) && isValidOwnerCreate())
+      );
+
+      allow update: if isValidId(userId) && (
+        (isAdmin() && hasNoPasswordFields(request.resource.data) && isValidUserTypes(request.resource.data))
+        || (isOwner(userId) && isValidOwnerUpdate())
+      );
+
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /admin_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAdminLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /payment_events/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /sms_history/{campaignId} {
+      allow get: if isValidId(campaignId) && (isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    match /system_settings/{settingId} {
+      allow get: if settingId == 'public_status' || (isValidId(settingId) && isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && isAdmin() && (
+        (settingId == 'public_status' && isValidPublicStatus(request.resource.data))
+        || (settingId != 'public_status' && isValidSystemSetting(request.resource.data))
+      );
+      allow delete: if false;
+    }
+
+    match /unsubscribed_numbers/{phone} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
