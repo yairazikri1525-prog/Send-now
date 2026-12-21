@@ -254,6 +254,8 @@ function parseAllowedOrigins(): Set<string> {
     "http://127.0.0.1:3000",
     "https://ais-dev-midtkaekqlid2mxb7eprb5-452045233136.europe-west1.run.app",
     "https://ais-pre-midtkaekqlid2mxb7eprb5-452045233136.europe-west1.run.app",
+    "https://www.send-now.co.il",
+    "https://send-now.co.il",
   ]);
   const envOrigins = [process.env.ALLOWED_ORIGINS || "", process.env.APP_URL || ""]
     .join(",")

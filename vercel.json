@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://send-now-255593391926.europe-west2.run.app/api/:path*" }
+  ]
+}
