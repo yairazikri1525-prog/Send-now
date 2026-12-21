@@ -40,8 +40,8 @@ export const PRICING_PACKAGES: PricingPackage[] = [
     id: 'enterprise',
     name: 'חבילת 500,000 הודעות',
     smsCount: 500000,
-    rateAgorot: 1.64,
-    totalPrice: 8200,
+    rateAgorot: 1.55,
+    totalPrice: 7750,
     features: []
   }
 ];
