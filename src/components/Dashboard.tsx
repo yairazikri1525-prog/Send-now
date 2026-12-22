@@ -2105,7 +2105,7 @@ export default function Dashboard({
                   <div className="pt-2">
                     <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">1. כללי</h4>
                     <p className="text-gray-300 mb-1.5">1.1 תקנון זה הוא הסכם משפטי מחייב בין מפעילת האתר Send now (&quot;האתר&quot;) לבין כל אדם או גוף המשתמש באתר או בשירותיו (&quot;המשתמש&quot;).</p>
-                    <p className="text-gray-300 mb-1.5">1.2 פרטי המפעילה: [שם מלא או שם העסק], [טלפון], [דוא&quot;ל].</p>
+                    <p className="text-gray-300 mb-1.5">1.2 פרטי המפעילה: send-now/שלח עכשיו, טלפון: 0559349841.</p>
                     <p className="text-gray-300">1.3 ההרשמה מותנית בסימון אישור לתקנון זה. מי שאינו מסכים לתנאיו לא ישתמש באתר.</p>
                   </div>
 
