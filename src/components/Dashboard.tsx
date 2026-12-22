@@ -2095,144 +2095,127 @@ export default function Dashboard({
                 )}
                 <h3 className="text-lg font-black text-white flex items-center gap-2">
                   <Shield className="w-5 h-5 text-sky-400" />
-                  <span>תקנון ותנאי שימוש באתר - Send now</span>
+                  <span>תקנון שימוש – Send now</span>
                 </h3>
               </div>
 
               {/* Scrollable Terms Content */}
               <div className="space-y-5 text-xs text-gray-300 leading-relaxed font-sans max-h-[55vh] overflow-y-auto pr-2 custom-scrollbar">
-                <div className="bg-sky-950/30 border border-sky-500/20 p-3.5 rounded-xl mb-4 text-sky-300 text-xs font-semibold">
-                  ⚠️ <strong>לתשומת לבכם:</strong> שימוש באתר <strong>Send now</strong> כפוף להסכמה מלאה לכל התנאים המפורטים להלן.
-                </div>
-
                 <div className="space-y-4 font-sans text-right divide-y divide-white/5">
                   <div className="pt-2">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">1. מבוא</h4>
-                    <p className="text-gray-300 mb-1.5">ברוכים הבאים לאתר <strong className="text-white">Send now</strong>.</p>
-                    <p className="text-gray-300 mb-1.5">תקנון זה מהווה הסכם משפטי מחייב בין מפעילת אתר Send now ("האתר") לבין כל אדם או גוף המשתמש באתר או בשירותי האתר ("המשתמש").</p>
-                    <p className="text-gray-300 mb-1.5">כל שימוש באתר, לרבות הרשמה, התחברות, רכישת חבילות SMS או ביצוע כל פעולה אחרת, מהווה אישור כי המשתמש קרא את התקנון, הבין אותו והסכים לכל הוראותיו ללא הסתייגות.</p>
-                    <p className="text-gray-300">אם המשתמש אינו מסכים לתנאי התקנון, עליו להימנע מכל שימוש באתר.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">1. כללי</h4>
+                    <p className="text-gray-300 mb-1.5">1.1 תקנון זה הוא הסכם משפטי מחייב בין מפעילת האתר Send now (&quot;האתר&quot;) לבין כל אדם או גוף המשתמש באתר או בשירותיו (&quot;המשתמש&quot;).</p>
+                    <p className="text-gray-300 mb-1.5">1.2 פרטי המפעילה: [שם מלא או שם העסק], [טלפון], [דוא&quot;ל].</p>
+                    <p className="text-gray-300">1.3 ההרשמה מותנית בסימון אישור לתקנון זה. מי שאינו מסכים לתנאיו לא ישתמש באתר.</p>
                   </div>
 
                   <div className="pt-3">
                     <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">2. השירות</h4>
-                    <p className="text-gray-300 mb-1.5">Send now מספק תשתית טכנולוגית לניהול ושליחת הודעות SMS באמצעות ספקי תקשורת חיצוניים.</p>
-                    <p className="text-gray-300">האתר מספק את הפלטפורמה בלבד ואינו היוזם, העורך או המאשר את תוכן ההודעות הנשלחות על ידי המשתמשים.</p>
+                    <p className="text-gray-300 mb-1.5">2.1 Send now מספק תשתית טכנולוגית לניהול ולשליחה של הודעות SMS באמצעות ספקי תקשורת חיצוניים.</p>
+                    <p className="text-gray-300">2.2 תוכן ההודעות, רשימות הנמענים ומועדי המשלוח נקבעים על ידי המשתמש. האתר אינו היוזם או העורך של ההודעות ואינו מאשר את תוכנן.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">3. הגבלת גיל וכשירות משפטית</h4>
-                    <p className="text-gray-300 mb-1.5">השימוש באתר ובעבודת הדיוור דרכו מותר אך ורק לכל אדם שגילו מעל 18 שנים והוא כשיר משפטית להתקשר בהסכם מחייב בהתאם לחוק.</p>
-                    <p className="text-gray-300">בעצם ההרשמה והשימוש באתר מצהיר המשתמש ומתחייב כי הינו מעל גיל 18; חל איסור מוחלט על שימוש באתר על ידי קטינים מתחת לגיל 18.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">3. הרשמה וחשבון</h4>
+                    <p className="text-gray-300 mb-1.5">3.1 השימוש מותר רק למי שמלאו לו 18 שנים והוא כשיר להתקשר בהסכם מחייב. מי שנרשם בשם עסק או תאגיד מצהיר שהוא מוסמך לחייב אותו.</p>
+                    <p className="text-gray-300 mb-1.5">3.2 ההרשמה נעשית באמצעות דוא&quot;ל וסיסמה בלבד. לאחריה תתקיים עם המשתמש שיחה לבירור הצורך, העסק ומטרת השימוש. המשתמש מתחייב למסור תשובות נכונות ולעדכן את האתר בכל שינוי מהותי.</p>
+                    <p className="text-gray-300 mb-1.5">3.3 האתר רשאי לאשר או לדחות הרשמה, ולבקש פרטים או מסמכים נוספים, בהתאם לדין.</p>
+                    <p className="text-gray-300 mb-1.5">3.4 ניתן להפעיל כניסה מהירה, שבמסגרתה נשמרים פרטי ההתחברות בלבד. אין להפעיל אותה במכשיר משותף.</p>
+                    <p className="text-gray-300 mb-1.5">3.5 המשתמש אחראי לשמור על סודיות פרטי הכניסה, להודיע מיד על שימוש לא מורשה, ואחראי לפעולות שנעשות בחשבונו, למעט במקרה שנגרם מכשל באתר.</p>
+                    <p className="text-gray-300">3.6 המשתמש רשאי לבקש בכל עת לסגור את חשבונו בפנייה למספר האתר.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">4. אחריות המשתמש</h4>
-                    <p className="text-gray-300 mb-2">המשתמש מצהיר ומתחייב כי:</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">4. שם שולח</h4>
+                    <p className="text-gray-300 mb-1.5">4.1 רק מנהל האתר מגדיר את שם השולח המזוהה. המשתמש אינו יכול להגדיר או לשנות אותו בעצמו.</p>
+                    <p className="text-gray-300 mb-1.5">4.2 בקשה לשם שולח תוגש למנהל. המשתמש מצהיר שיש לו זכות להשתמש בשם המבוקש, והמנהל רשאי לדחות בקשה, לדרוש הוכחה או לבטל שם שאושר.</p>
+                    <p className="text-gray-300">4.3 אישור שם שולח אינו מעביר למשתמש זכויות בשם ואינו גורע מאחריותו לתוכן ההודעות.</p>
+                  </div>
+
+                  <div className="pt-3">
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">5. אחריות המשתמש וחוק הספאם</h4>
+                    <p className="text-gray-300 mb-1.5">5.1 המשתמש מצהיר כי יש לו זכות להשתמש במספרי הטלפון וברשימות התפוצה, וכי קיבל את כל ההסכמות הנדרשות לפי הדין.</p>
+                    <p className="text-gray-300 mb-1.5">5.2 המשתמש מתחייב לעמוד בסעיף 30א לחוק התקשורת (בזק ושידורים), התשמ&quot;ב–1982.</p>
+                    <p className="text-gray-300 mb-1.5">5.3 בכל דבר פרסומת יכלול המשתמש את הפרטים הנדרשים בדין, לרבות ציון שמדובר בפרסומת, זיהוי המפרסם, פרטי התקשרות ודרך הסרה.</p>
+                    <p className="text-gray-300 mb-1.5">5.4 המשתמש יכבד מיד כל בקשת הסרה ולא ישלח לאותו נמען פרסומת נוספת.</p>
+                    <p className="text-gray-300">5.5 המשתמש ישמור הוכחות להסכמת הנמענים וימציא אותן לאתר לפי דרישה.</p>
+                  </div>
+
+                  <div className="pt-3">
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">6. שימוש אסור</h4>
+                    <p className="text-gray-300 mb-2">אין להשתמש באתר לצורך:</p>
                     <ul className="list-disc list-inside space-y-1 text-gray-300 pr-2 mb-2">
-                      <li>הוא מעל גיל 18 וכשיר משפטית לשימוש באתר בהתאם לחוק.</li>
-                      <li>כל הפרטים שנמסרו בעת ההרשמה נכונים ומדויקים.</li>
-                      <li>הוא בעל הזכות להשתמש במספרי הטלפון וברשימות התפוצה.</li>
-                      <li>קיבל את כל ההסכמות הנדרשות לפי הדין למשלוח הודעות.</li>
-                      <li>כל פעולה שתבוצע באמצעות חשבונו תיחשב כפעולה שבוצעה על ידו.</li>
+                      <li>משלוח הודעות בניגוד לחוק או ללא הסכמה כדין, לרבות ספאם.</li>
+                      <li>התחזות, הונאה או פישינג.</li>
+                      <li>הטרדה, איומים, לשון הרע או פגיעה בפרטיות.</li>
+                      <li>הפצת קישורים זדוניים או וירוסים.</li>
+                      <li>תוכן פוגעני, גזעני או תוכן מיני אסור.</li>
+                      <li>כל פעולה אחרת המפרה את הדין.</li>
                     </ul>
-                    <p className="text-gray-300 font-semibold">האחריות המלאה והבלעדית לכל שימוש באתר מוטלת על המשתמש בלבד.</p>
+                    <p className="text-red-300 font-bold text-xs">הפרת סעיף זה היא הפרה יסודית של ההסכם.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">5. שימוש אסור</h4>
-                    <p className="text-gray-300 mb-2">חל איסור מוחלט להשתמש באתר לצורך:</p>
-                    <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-gray-300 pr-2 mb-2">
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> משלוח הודעות בניגוד לחוק</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> משלוח הודעות ללא הסכמה כדין</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> ספאם</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> התחזות</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> הונאה</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> פישינג</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> הטרדה</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> איומים</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> לשון הרע</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> פגיעה בפרטיות</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> הפצת קישורים זדוניים</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> הפצת וירוסים</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> תוכן פוגעני</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> תוכן גזעני</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> תוכן מיני אסור</span>
-                      <span className="flex items-center gap-1.5"><span className="text-red-400">✕</span> כל פעולה המפרה את החוק</span>
-                    </div>
-                    <p className="text-red-300 font-bold text-xs">הפרת סעיף זה מהווה הפרה יסודית של ההסכם.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">7. תשלום, חבילות ויתרה</h4>
+                    <p className="text-gray-300 mb-1.5">7.1 רכישת חבילת SMS נעשית בתשלום אחד ומראש. אין חיוב מתחדש.</p>
+                    <p className="text-gray-300 mb-1.5">7.2 יתרת ההודעות נשמרת עד סיום החבילה. תוקף החבילה: [ &quot;עד לניצול כל ההודעות&quot;].</p>
+                    <p className="text-gray-300 mb-1.5">7.3 הודעה שלא נשלחה מהאתר בשל תקלה באתר תוחזר ליתרה.</p>
+                    <p className="text-gray-300">7.4 אם האתר יפסיק את השירות ביוזמתו שלא בשל הפרה של המשתמש, יוחזר התשלום היחסי בגין היתרה שלא נוצלה.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">6. חוק הספאם</h4>
-                    <p className="text-gray-300 mb-1.5">המשתמש מתחייב לעמוד בכל הוראות הדין, לרבות סעיף 30א לחוק התקשורת (בזק ושידורים), התשמ"ב–1982.</p>
-                    <p className="text-gray-300">האחריות לקבלת הסכמת הנמענים ולשמירת הוכחות לכך מוטלת על המשתמש בלבד.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">8. ביטולים</h4>
+                    <p className="text-gray-300 mb-1.5">8.1 ביטול רכישה יתאפשר בהתאם לחוק הגנת הצרכן, התשמ&quot;א–1981, ככל שהוא חל, בהודעה לדוא&quot;ל האתר או בכל דרך אחרת הקבועה בדין.</p>
+                    <p className="text-gray-300 mb-1.5">8.2 בביטול כדין יוחזר התשלום בניכוי הודעות שכבר נוצלו ודמי ביטול כמותר בדין.</p>
+                    <p className="text-gray-300">8.3 מעבר לזכויות לפי דין, רכישת חבילה היא סופית.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">7. זכות האתר להשעות או לחסום</h4>
-                    <p className="text-gray-300 mb-1.5">האתר רשאי, לפי שיקול דעתו הסביר ובהתאם לדין, להשעות, להגביל או לחסום באופן מיידי כל חשבון משתמש במקרה של חשד להפרת התקנון, שימוש בלתי חוקי, ניסיון הונאה, פעילות חריגה או כל שימוש העלול לגרום נזק לאתר, למשתמשים אחרים או לצדדים שלישיים.</p>
-                    <p className="text-gray-300">האתר רשאי גם לבטל קמפיינים, לעכב משלוחים או לסרב למתן שירות במקרים כאמור.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">9. השעיה וחסימה</h4>
+                    <p className="text-gray-300 mb-1.5">9.1 האתר רשאי, לפי שיקול דעת סביר ובהתאם לדין, להשעות, להגביל או לחסום חשבון, לבטל קמפיינים או לעכב משלוחים, במקרה של חשד להפרת התקנון, שימוש בלתי חוקי, ניסיון הונאה, פעילות חריגה או סיכון לאתר או לצד שלישי.</p>
+                    <p className="text-gray-300">9.2 אם השירות בוטל בשל הפרה יסודית של המשתמש, לא יוחזר לו כסף בגין היתרה, ככל שהדין מאפשר. אין בכך כדי לגרוע מכל סעד אחר.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">8. תשלומים, ביטולים והפרת התקנון</h4>
-                    <p className="text-gray-300 mb-1.5">רכישת חבילות SMS מתבצעת מראש.</p>
-                    <p className="text-gray-300 mb-1.5">כל עוד לא נקבע אחרת במדיניות הביטולים של האתר או לפי הוראות דין מחייבות, רכישת חבילות הינה סופית.</p>
-                    <p className="text-gray-300 mb-1.5">במקרה של הפרה יסודית של תקנון זה על ידי המשתמש, לרבות שימוש בלתי חוקי באתר, משלוח הודעות בניגוד לדין, משלוח ספאם, ניסיון הונאה, התחזות או כל שימוש אסור אחר, יהיה האתר רשאי להפסיק את השירות באופן מיידי.</p>
-                    <p className="text-gray-300 mb-1.5">במקרה כזה, <strong className="text-white">ככל שהדין מאפשר</strong>, המשתמש לא יהיה זכאי להחזר כספי בגין יתרת השירותים, חבילות ה-SMS או כל סכום ששולם, אם ביטול השירות נבע מהפרת התקנון על ידו.</p>
-                    <p className="text-gray-300">אין באמור כדי לגרוע מזכות האתר לנקוט בכל סעד נוסף העומד לרשותו לפי דין.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">10. מסירה וזמינות</h4>
+                    <p className="text-gray-300 mb-1.5">10.1 האתר אינו מתחייב למסירה של כל הודעה. המסירה תלויה בספקי SMS, במפעילי סלולר, בעומסי רשת, בחסימות רגולטוריות, בסינון אבטחה ובתקלות.</p>
+                    <p className="text-gray-300">10.2 השירות ניתן כמות שהוא (<strong className="text-white">AS IS</strong>) ובכפוף לדין, ואינו מובטח שיפעל ללא הפרעות או תקלות.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">9. מסירת הודעות</h4>
-                    <p className="text-gray-300 mb-1.5">האתר אינו מתחייב למסירה מלאה של כל הודעה.</p>
-                    <p className="text-gray-300">מסירת הודעות תלויה בגורמים חיצוניים, לרבות ספקי SMS, מפעילי סלולר, עומסי רשת, חסימות רגולטוריות, סינוני אבטחה ותקלות טכנולוגיות.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">11. הגבלת אחריות ושיפוי</h4>
+                    <p className="text-gray-300 mb-1.5">11.1 ככל שהדין מאפשר, האתר לא יהיה אחראי לנזק עקיף או תוצאתי, לאובדן רווחים או נתונים או לפגיעה במוניטין, ולא למעשים או מחדלים של ספקי SMS, מפעילי סלולר או צד שלישי אחר.</p>
+                    <p className="text-gray-300 mb-1.5">11.2 ככל שהדין מאפשר, אחריות האתר הכוללת לא תעלה על הסכום שהמשתמש שילם ב-12 החודשים שקדמו לאירוע.</p>
+                    <p className="text-gray-300">11.3 המשתמש ישפה את האתר, עובדיו, מנהליו וספקיו בגין כל נזק, תביעה, קנס או הוצאה, לרבות שכר טרחת עורך דין, שנגרמו עקב הפרת התקנון, שימוש בלתי חוקי או פגיעה בזכויות צד שלישי, ככל שהדין מאפשר.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">10. זמינות השירות</h4>
-                    <p className="text-gray-300 mb-1.5">האתר מסופק במתכונת <strong className="text-white">AS IS</strong> ובכפוף לדין.</p>
-                    <p className="text-gray-300">האתר אינו מתחייב כי השירות יהיה זמין בכל עת, ללא הפרעות או ללא תקלות.</p>
-                  </div>
-
-                  <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">11. הגבלת אחריות</h4>
-                    <p className="text-gray-300 mb-1.5">ככל שהדין מאפשר, האתר לא יהיה אחראי לכל נזק עקיף, תוצאתי, אובדן רווחים, אובדן נתונים, פגיעה במוניטין או כל נזק אחר הנובע מהשימוש באתר או מאי-זמינותו.</p>
-                    <p className="text-gray-300">האתר לא יהיה אחראי למעשים או למחדלים של ספקי SMS, מפעילי סלולר או כל צד שלישי.</p>
-                  </div>
-
-                  <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">12. שיפוי</h4>
-                    <p className="text-gray-300">המשתמש מתחייב לשפות את האתר, עובדיו, מנהליו וספקיו בגין כל נזק, הפסד, דרישה, תביעה, קנס, הוצאה או שכר טרחת עורך דין שייגרמו עקב הפרת התקנון, שימוש בלתי חוקי באתר או פגיעה בזכויות צד שלישי, ככל שהדין מאפשר.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">12. פרטיות ואבטחת מידע</h4>
+                    <p className="text-gray-300 mb-1.5">12.1 האתר שומר ומעבד מידע לפי מדיניות הפרטיות שלו ובהתאם לחוק הגנת הפרטיות, התשמ&quot;א–1981.</p>
+                    <p className="text-gray-300 mb-1.5">12.2 המשתמש הוא בעל השליטה ברשימות הנמענים. האתר משתמש בהן ובתוכן ההודעות לצורך ביצוע המשלוח בלבד, ומעביר לספקי התקשורת את הנדרש לשליחה. לאחר השליחה האתר אינו שומר אותן, ואין לו אפשרות לצפות בהן או לשחזר אותן.</p>
+                    <p className="text-gray-300">12.3 האתר שומר רק את פרטי ההתחברות לחשבון (דוא&quot;ל וסיסמה), את שם השולח המזוהה ואת יתרת ההודעות. ספקי התקשורת החיצוניים עשויים לשמור נתוני משלוח לפי מדיניותם ולפי הדין. האתר ינקוט אמצעי אבטחה מתאימים לפי הדין וידווח על אירוע אבטחה כנדרש. אין אפשרות להבטיח חסינות מוחלטת.</p>
                   </div>
 
                   <div className="pt-3">
                     <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">13. קניין רוחני</h4>
-                    <p className="text-gray-300 mb-1.5">כל זכויות היוצרים, סימני המסחר, הקוד, בסיסי הנתונים, העיצובים, הממשקים, האלגוריתמים והתכנים באתר הם רכושו הבלעדי של האתר.</p>
-                    <p className="text-gray-300">אין להעתיק, לשכפל, להפיץ, לבצע הנדסה לאחור או לעשות כל שימוש ללא אישור מראש ובכתב.</p>
+                    <p className="text-gray-300">כל הזכויות בקוד, בעיצוב, בממשקים, בבסיסי הנתונים, בסימנים ובתכני האתר שייכות למפעילה או למעניקי הרישיון לה. אין להעתיק, להפיץ, לבצע הנדסה לאחור או לעשות בהם שימוש אחר ללא אישור מראש ובכתב. תוכן ההודעות ורשימות המשתמש נשארים שלו.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">14. פרטיות ואבטחת מידע</h4>
-                    <p className="text-gray-300">האתר יפעל לשמירה על מידע המשתמש באמצעי אבטחה סבירים ומקובלים, אולם אינו יכול להבטיח חסינות מוחלטת מפני אירועי סייבר, חדירות או תקלות.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">14. שינוי התקנון</h4>
+                    <p className="text-gray-300">האתר רשאי לעדכן את התקנון. הודעה על שינוי מהותי תישלח לדוא&quot;ל המשתמש לפחות 14 ימים לפני כניסתו לתוקף. שינוי לא יפגע ברכישה שנעשתה לפניו, למעט שינוי שהדין מחייב.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">15. הדין החל</h4>
-                    <p className="text-gray-300 mb-1.5">על תקנון זה יחולו דיני מדינת ישראל.</p>
-                    <p className="text-gray-300">כל מחלוקת בקשר לשימוש באתר תתברר בפני בית המשפט המוסמך בישראל, בהתאם להוראות הדין.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">15. דין ושונות</h4>
+                    <p className="text-gray-300 mb-1.5">15.1 על התקנון חלים דיני מדינת ישראל, וסמכות השיפוט נתונה לבית המשפט המוסמך בישראל לפי דין.</p>
+                    <p className="text-gray-300 mb-1.5">15.2 אם סעיף כלשהו יימצא בטל או בלתי אכיף, יתר הסעיפים יעמדו בתוקפם.</p>
+                    <p className="text-gray-300">15.3 אי-מימוש זכות אינו ויתור עליה.</p>
                   </div>
 
                   <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">16. שונות</h4>
-                    <p className="text-gray-300 mb-1.5">אם ייקבע שסעיף מסוים בתקנון אינו תקף או אינו אכיף, לא יהיה בכך כדי לפגוע בתוקפם של יתר סעיפי התקנון.</p>
-                    <p className="text-gray-300">אי-מימוש זכות מצד האתר במקרה מסוים לא ייחשב כוויתור על אותה זכות בעתיד.</p>
-                  </div>
-
-                  <div className="pt-3">
-                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">17. אישור המשתמש</h4>
-                    <p className="text-gray-300">המשתמש מאשר כי הינו מעל גיל 18, קרא את התקנון במלואו, הבין את משמעותו המשפטית והוא מסכים להיות מחויב לכל הוראותיו כתנאי לשימוש באתר.</p>
+                    <h4 className="font-black text-white text-sm mb-1.5 text-sky-400">16. אישור המשתמש</h4>
+                    <p className="text-gray-300">בסימון תיבת האישור בהרשמה המשתמש מאשר כי מלאו לו 18 שנים, קרא את התקנון, הבין אותו ומסכים לו.</p>
                   </div>
                 </div>
 
